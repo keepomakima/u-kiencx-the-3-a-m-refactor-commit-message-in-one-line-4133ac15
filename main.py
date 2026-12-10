@@ -48,6 +48,11 @@ def validate_entry(text: str) -> int:
     if not text.strip():
         print("entry is only white space", file=sys.stderr)
         return 1
+    # Brief: the entry must be ONE line -- a commit message in one line.
+    # A newline would pass the length gate above but break the brief.
+    if "\n" in text or "\r" in text:
+        print("entry must be a single line (no newline)", file=sys.stderr)
+        return 1
     return 0
 
 
